@@ -1,6 +1,10 @@
 # Visual Studio Code Javascript debugger
 Homey has port 9222 open to allow setting up debugging sessions with Javascript debuggers like Visual Studio Code or Chrome.
 
+## Advantages
+* You can set breakpoints and do thinks like inspecting the current variables in all scopes, step through running code and even view code from Athom's internal classes
+* The `console.log` calls are greatly enhanced with expandable objects and arrays
+
 ## Setup
 The best configuration I've come up with for now is the following.
 1. Make a directory called .vscode in the root of your repository
