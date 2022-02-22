@@ -11,30 +11,31 @@ The best configuration I've come up with for now is the following.
 2. Create the file `launch.json` with the following content
 ```json
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Launch app",
-            "type": "node",
-            "request": "launch",
-            "program": "/usr/local/bin/homey",
-            "args": ["app", "run"],
-            "serverReadyAction":{
-                "pattern": "Logging stdout & stderr",
-                "action": "startDebugging",
-                "name": "Attach to Homey"
-            }
-        },
-    {
-        "name": "Attach to Homey",
-        "type": "node",
-        "request": "attach",
-        "restart": true,
-        "address": "192.168.1.50",
-        "port": 9222,
-        "localRoot": "${workspaceFolder}",
-        "remoteRoot": "/"
-    } ]
+	"version": "0.2.0",
+	"configurations": [{
+			"name": "Launch app",
+			"type": "node",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"runtimeExecutable": "homey",
+			"args": ["app", "run"],
+			"outputCapture": "std",
+			"serverReadyAction": {
+				"pattern": "Debugger listening on",
+				"action": "startDebugging",
+				"name": "Attach to Homey"
+			}
+		},
+		{
+			"name": "Attach to Homey",
+			"type": "node",
+			"request": "attach",
+			"address": "192.168.55.34",
+			"port": 9222,
+			"localRoot": "${workspaceFolder}",
+			"remoteRoot": "/"
+		}
+	]
 }
 ```
 3. Change the IP address in the file to the address of your Homey
@@ -42,6 +43,7 @@ The best configuration I've come up with for now is the following.
 ```javascript
 if (process.env.DEBUG === '1') {
 	require('inspector').open(9222, '0.0.0.0', true);
+	process.stdout.write = () => {}
 }
 ```
 
