@@ -8,7 +8,7 @@ Homey has port 9222 open to allow setting up debugging sessions with Javascript 
 ## Setup
 The best configuration I've come up with for now is the following.
 1. Make a directory called .vscode in the root of your repository
-2. Create the file `launch.json` with the following content
+2. Create the file `launch.json` with the following content:
 ```json
 {
 	"version": "0.2.0",
@@ -39,7 +39,7 @@ The best configuration I've come up with for now is the following.
 }
 ```
 3. Change the IP address in the file to the address of your Homey
-4. Enter the following code to the start of your `onInit` function in app.js
+4. Enter the following code to the start of your `onInit` function in app.js:
 ```javascript
 if (process.env.DEBUG === '1') {
 	require('inspector').open(9222, '0.0.0.0', true);
