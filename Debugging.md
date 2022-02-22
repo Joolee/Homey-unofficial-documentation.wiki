@@ -52,3 +52,4 @@ if (process.env.DEBUG === '1') {
 * The IP address is hard-coded (This should be fixable)
 * As far as I know, only port 9222 is supported so you can only debug one app at a time
 * When a syntax error or other crash occurs before the debugger is attached, the error is not visible anywhere
+  * There is a bug-report open for node.js to fix this behaviour. The problem is that starting the inspector swallows all `console.error|log` messages.
