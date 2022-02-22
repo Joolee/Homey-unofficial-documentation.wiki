@@ -1,7 +1,7 @@
 # Visual Studio Code Javascript debugger
 Homey has port 9222 open to allow setting up debugging sessions with Javascript debuggers like Visual Studio Code or Chrome.
 
-# Setup
+## Setup
 The best configuration I've come up with for now is the following.
 1. Make a directory called .vscode in the root of your repository
 2. Create the file `launch.json` with the following content
@@ -41,13 +41,13 @@ if (process.env.DEBUG === '1') {
 }
 ```
 
-# Usage
+## Usage
 1. Launch de debugger with F5 or through the debugging tab (ctrl+shift+D)
    * Make sure the 'run and debug' dropdown is set to 'Launch app'
 2. Wait until the dropdown list appears in the little floating bar that appeared
 3. Change the dropdown in the debugging console (bottom) to 'Attach to Homey'
 
-# Caveats
+## Caveats
 * Switching to the 'Attach to Homey' window must be done manually and can only be done when the attaching has been finished
 * The IP address is hard-coded (This should be fixable)
 * As far as I know, only port 9222 is supported so you can only debug one app at a time
