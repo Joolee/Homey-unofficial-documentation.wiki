@@ -46,12 +46,14 @@ if (process.env.DEBUG === '1') {
 	process.stdout.write = () => {}
 }
 ```
+Note: De `process.stdout.write` line suppresses all `this.log` and `console.log` output (called stdout) in the 'Launch app' console window. In combination with the `outputCapture` property in the launch.json file, it makes sure all errors (including app crashes) are printed to the 'Launch app' window but normal messages are not shown to prevent clutter. The 'Attach to Homey' console window shows both errors (stderr) and normal output (stdout) but will miss app crashes and some low level errors.
 
 ## Usage
 1. Launch de debugger with F5 or through the debugging tab (ctrl+shift+D)
-   * Make sure the 'run and debug' dropdown is set to 'Launch app'
+   * Make sure the 'run and debug' dropdown is set to 'Launch app'!
 2. Wait until the dropdown list appears in the little floating bar that appeared
-3. Change the dropdown in the debugging console (bottom) to 'Attach to Homey'
+3. Change the dropdown in the debugging console (bottom) to the 'Attach to Homey' to see all log messages
+Any errors that crash the app, are printed before the debugger is started or are simply missed by the debugger, will be output in the 'Launch app' console window.
 
 ## Caveats
 * Switching to the 'Attach to Homey' window must be done manually and can only be done when the attaching has been finished
