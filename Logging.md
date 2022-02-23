@@ -5,7 +5,9 @@ All standard Homey classes extend the [`SimpleClass`](https://apps-sdk-v3.develo
 
 # Playing around
 ## Defining `this.debug`
-It's great to be able to print debug messages in your code but they can quickly become too much and clog up the console. Paste the code below in the `onInit` function of app.js and you can use the `this.debug` method. You can enable and disable debug messages for a class or the whole app using various methods:
+It's great to be able to print debug messages in your code but they can quickly become too much and clog up the console. Wouldn't it be nice to be able to enable or disable debug messages on a per-class basis?
+
+Paste the code below in the `onInit` function of app.js and you can start using the `this.debug()` method.
 ```javascript
 Homey.SimpleClass.prototype.debug = function() {
     if (this.debug || Homey.env.DEBUG_ALL === "true" || Homey.env[`DEBUG_${this.constructor.name.toUpperCase()}`] === "true") {
@@ -13,6 +15,7 @@ Homey.SimpleClass.prototype.debug = function() {
     }
 }
 ```
+
 When you want to enable debugging for (let's say, a class called ESPEasy), you can do that in the following ways:
 * Set `this.debug = true;` in the class
 * Make a env.json file in the app root and enter:
@@ -39,4 +42,4 @@ module.exports = class ESPEasyUnits extends Homey.SimpleClass {
     }
 }
 ```
-This will preserve the `this.log()` and `this.error()` functionality of the `SimpleClass`
+This will preserve the `this.log()`, `this.error()` and -if you added it- the `this.debug()` functionality of the `SimpleClass`
