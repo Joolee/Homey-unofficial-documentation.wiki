@@ -4,6 +4,9 @@ All standard Homey classes support using `this.log()` and `this.error()` methods
 All standard Homey classes extend the [`SimpleClass`](https://apps-sdk-v3.developer.homey.app/SimpleClass.html) class, which implements the log and error methods. Calling those methods with `this.log()` or `this.error()` fires the events `__log` and `__error`. Every standard Homey class listens to these events and uses them to print information about their instance to the log.
 
 # Playing around
+## Log exceptions to Sentry
+The documentation is hard to find but Athom provides a class to log app crashes to the [Sentry](https://sentry.io) cloud service. The documentation can be found on https://github.com/athombv/node-homey-log
+
 ## Defining `this.debug`
 It's great to be able to print debug messages in your code but they can quickly become too much and clog up the console. Wouldn't it be nice to be able to enable or disable debug messages on a per-class basis?
 
