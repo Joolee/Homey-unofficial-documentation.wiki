@@ -46,7 +46,7 @@ Homey.SimpleClass.prototype.debug = function() {
     } catch (e) {}
 
     if (this.enableDebugging || env['DEBUG_ALL'] === "true" || env[`DEBUG_${this.constructor.name.toUpperCase()}`] === "true") {
-        console.log('\x1b[33mDebug:\x1b[0m', ...args.map((arg, i) => arg === Object(arg) ? '{' + typeof(arg) + i + '}' : arg));
+        this.log('\x1b[33mDebug:\x1b[0m', ...args.map((arg, i) => arg === Object(arg) ? '{' + typeof(arg) + i + '}' : arg));
         args.forEach((arg, i) => arg === Object(arg) ? console.log(typeof(arg) + i + ':', arg) : null);
     }
 }
