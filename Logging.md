@@ -42,9 +42,23 @@ const Homey = require('homey');
 module.exports = class ESPEasyUnits extends Homey.SimpleClass {
     constructor() {
         super();
-            this.on('__log', Homey.app.log.bind(this, `[${this.constructor.name}]`, ...arguments))
-              .on('__error', Homey.app.error.bind(this, `[${this.constructor.name}]`, ...arguments));
+            this.on('__log', Homey.app.log.bind(this, `[${this.constructor.name}]`))
+              .on('__error', Homey.app.error.bind(this, `[${this.constructor.name}]`));
     }
 }
 ```
 This will preserve the `this.log()`, `this.error()` and -if you added it- the `this.debug()` functionality of the `SimpleClass`
+
+If you want to include some 'live' properties of the class in the log message, you can use a setup like this:
+```javascript
+this.on('__log', function() {
+    Homey.app.log.call(this, `[Unit: ${this.hostname}]`, ...arguments)
+}.bind(this))
+.on('__error', function() {
+    Homey.app.error.call(this, `[Unit: ${this.hostname}]`, ...arguments)
+}.bind(this));
+```
+
+
+## Override name in log line
+I've got a device, called
