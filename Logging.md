@@ -7,6 +7,8 @@ All standard Homey classes extend the [`SimpleClass`](https://apps-sdk-v3.develo
 ## Log exceptions to Sentry
 The documentation is hard to find but Athom provides a class to log app crashes to the [Sentry](https://sentry.io) cloud service. The documentation can be found on https://github.com/athombv/node-homey-log
 
+This tool will capture the NodeJS [`uncaughtexception`](https://nodejs.org/api/process.html#event-uncaughtexception) and [`unhandledRejection`](https://nodejs.org/api/process.html#event-unhandledRejection) events and close the app.
+
 ## Defining `this.debug`
 It's great to be able to print debug messages in your code but they can quickly become too much and clog up the console. Wouldn't it be nice to be able to enable or disable debug messages on a per-class basis?
 
