@@ -27,7 +27,7 @@ Homey.SimpleClass.prototype.debug = function() {
 ```
 
 When you want to enable debugging for (let's say, a class called ESPEasy), you can do that in the following ways:
-* Set `this.debug = true;` in the class
+* Set `this.enableDebugging = true;` in the class
 * Make an [env.json](https://apps.developer.homey.app/the-basics/app#environment) file in the app root and enter:
   * ```json
     {
