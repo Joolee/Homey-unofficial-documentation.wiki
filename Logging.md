@@ -15,8 +15,13 @@ It's great to be able to print debug messages in your code but they can quickly 
 Paste the code below in the `onInit` function of app.js and you can start using the `this.debug()` method.
 ```javascript
 Homey.SimpleClass.prototype.debug = function() {
-    if (this.debug || Homey.env.DEBUG_ALL === "true" || Homey.env[`DEBUG_${this.constructor.name.toUpperCase()}`] === "true") {
-        this.emit('__debug', ...arguments) || this.log('Debug:', ...arguments)
+    let env = {};
+    try {
+        env = require('/env.json');
+    } catch (e) {}
+
+    if (this.enableDebugging || env['DEBUG_ALL'] === "true" || env[`DEBUG_${this.constructor.name.toUpperCase()}`] === "true") {
+        this.log('Debug:', ...arguments)
     }
 }
 ```
@@ -32,7 +37,20 @@ When you want to enable debugging for (let's say, a class called ESPEasy), you c
   * *The classname is changed to all uppercase
 * Or simply enable debugging app-wide by declaring `DEBUG_ALL` to `"true"` in env.json
 
-If something listens to the `__debug` event, the listener will be called. Otherwise, the `log` method of the instance will be called and 'Debug:' will be prepended to the message.
+Alternatively, you can use this more fancy version which will make the debug messages much more readable but isn't heavily tested:
+```javascript
+Homey.SimpleClass.prototype.debug = function() {
+    let env = {};
+    try {
+        env = require('/env.json');
+    } catch (e) {}
+
+    if (this.enableDebugging || env['DEBUG_ALL'] === "true" || env[`DEBUG_${this.constructor.name.toUpperCase()}`] === "true") {
+        console.log('\x1b[33mDebug:\x1b[0m', ...args.map((arg, i) => arg === Object(arg) ? '{' + typeof(arg) + i + '}' : arg));
+        args.forEach((arg, i) => arg === Object(arg) ? console.log(typeof(arg) + i + ':', arg) : null);
+    }
+}
+```
 
 ## Extending `SimpleClass` yourself
 If you want to make use of the SimpleClass methods in your own library, you can do so easily. The following is a simple template for doing so:
