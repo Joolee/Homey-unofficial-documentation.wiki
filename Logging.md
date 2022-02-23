@@ -1,4 +1,4 @@
-All standard Homey classes support using `this.log()` and `this.error()` methods. This will log the supplied messages to console in respectively stdout or stderr.
+All standard Homey classes support using `this.log()` and `this.error()` methods. This will log the supplied messages to console in respectively stdout or stderr. When an app crash occurs or a user sends a diagnostics report, the last 100 lines of both stdout and stderr will be available in the [Developers portal](https://tools.developer.homey.app/apps)
 
 # Under the hood
 All standard Homey classes extend the [`SimpleClass`](https://apps-sdk-v3.developer.homey.app/SimpleClass.html) class, which implements the log and error methods. Calling those methods with `this.log()` or `this.error()` fires the events `__log` and `__error`. Every standard Homey class listens to these events and uses them to print information about their instance to the log.
