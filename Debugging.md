@@ -61,7 +61,4 @@ Any errors that crash the app, are printed before the debugger is started or are
 ## Caveats
 * Switching to the 'Attach to Homey' window must be done manually and can only be done when the attaching has been finished
 * The IP address is hard-coded (This should be fixable)
-* As far as I know, only port 9222 is supported so you can only debug one app at a time
-* When a syntax error or other crash occurs before the debugger is attached, the error is not visible anywhere
-  * There is a bug-report open for node.js to fix this behaviour. The problem is that starting the inspector swallows all `console.error|log` messages.
 * The error `(node:17855) [INSPECTOR_ASYNC_STACK_TRACES_NOT_AVAILABLE] Warning: Warning: Async stack traces in debugger are not available on 32bit platforms. The feature is disabled.` is shown. This is simply due to a limitation of Nodejs on the Homey platform.
