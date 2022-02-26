@@ -1,6 +1,6 @@
 An undocumented feature of the `Homey` class is the `util` property.
 
-It has these functions:
+Using API v2, it has these functions:
 * [`Homey.util.callbackAfterPromise();`](#callbackAfterPromise)
 * [`Homey.util.capitalizeFirstLetter();`](#capitalizeFirstLetter)
 * [`Homey.util.deepCompare();`](#deepCompare)
