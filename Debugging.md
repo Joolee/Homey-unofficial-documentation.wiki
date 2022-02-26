@@ -46,7 +46,10 @@ if (process.env.DEBUG === '1') {
 	process.stdout.write = () => {}
 }
 ```
+
 Note: De `process.stdout.write` line suppresses all `this.log` and `console.log` output (called stdout) in the 'Launch app' console window. In combination with the `outputCapture` property in the launch.json file, it makes sure all errors (including app crashes) are printed to the 'Launch app' window but normal messages are not shown to prevent clutter. The 'Attach to Homey' console window shows both errors (stderr) and normal output (stdout) but will miss app crashes and some low level errors.
+
+Note2: The third parameter `true` let's the app block execution until a debugger has been connected. This means if the app restarts for some reason (maybe you let Homey restart automatically during the night?), the app won't run! Change the value to `false` if you don't want this. The downside of `false` is that you can't reliably set breakpoints during app startup.
 
 ## Usage
 1. Launch de debugger with F5 or through the debugging tab (ctrl+shift+D)
