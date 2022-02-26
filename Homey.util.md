@@ -8,6 +8,8 @@ Using API v2, it has these functions:
 * [`Homey.util.recursiveDeepCopy();`](#recursiveDeepCopy)
 * [`Homey.util.uuid();`](#uuid)
 
+Note: As these methods are undocumented, Athom is free to change or remove them at any time. Use these at your own risk or duplicate the functions in your own app.js.
+
 ## callbackAfterPromise
 ```javascript
 function(self, func, args, cb) {
