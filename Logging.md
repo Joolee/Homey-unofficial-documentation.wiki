@@ -5,7 +5,7 @@ All standard Homey classes extend the [`SimpleClass`](https://apps-sdk-v3.develo
 
 # Playing around
 ## Make `Device` class logging more easy to read
-The `Device` class logs the full device identifier when using `this.log`. Nobody uses that and most of the times, you have a better way to identify a certain device in the logs, like it's IP address or hostname. By including this code in your onInit method, you can override the logging function:
+The `Device` class logs the full device identifier when using `this.log`. Nobody uses that and most of the times, you have a better way to identify a certain device in the logs like it's IP address or hostname. By including this code in your onInit method, you can override the logging function:
 ```javascript
 this.removeAllListeners('__log');
 this.on('__log', (...props) => {
