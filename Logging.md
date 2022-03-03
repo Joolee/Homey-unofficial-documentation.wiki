@@ -4,6 +4,15 @@ All standard Homey classes support using `this.log()` and `this.error()` methods
 All standard Homey classes extend the [`SimpleClass`](https://apps-sdk-v3.developer.homey.app/SimpleClass.html) class, which implements the log and error methods. Calling those methods with `this.log()` or `this.error()` fires the events `__log` and `__error`. Every standard Homey class listens to these events and uses them to print information about their instance to the log.
 
 # Playing around
+## Make Device class logging more easy to read
+The Device class logs the full device identifier when using `this.log`. Nobody uses that and most of the times, you have a better way to identify a certain device in the logs, like it's IP address or hostname. By including this code in your onInit method, you can override the logging function:
+```javascript
+this.removeAllListeners('__log');
+this.on('__log', (...props) => {
+    this.getDriver().log.bind(this, `[TV: ${this.getIPAddress()}]`)(...props);
+});
+```
+
 ## Log exceptions to Sentry
 The documentation is hard to find but Athom provides a class to log app crashes to the [Sentry](https://sentry.io) cloud service. The documentation can be found on https://github.com/athombv/node-homey-log
 
