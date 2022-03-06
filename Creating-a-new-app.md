@@ -5,6 +5,7 @@ In the [Athom documentation](https://apps.developer.homey.app/the-basics/getting
 * If you use the official domain of the manufacturer in your identifier, they might have a problem with that
 
 So; I would recommend using either a self-though-up domain name (which would be invalid to register, so end it with a bogus TLD) or use a domain name you own and control yourself. Reverse the result and you have your app identifier.
+
 For example; I own joolee.nl. Therefore, I control the domain name espeasy.homey.joolee.nl. Reversing that, gives you the ID I chose for my app; nl.joolee.homey.espeasy.
 
 If I didn't own a domain name, I might just have gone with espeasy.joolee or joolee.espeasy.
