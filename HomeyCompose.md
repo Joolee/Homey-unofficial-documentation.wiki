@@ -70,7 +70,7 @@ For a sensor device, my `driver.compose.json` file might simply look like this:
 ```
 
 
-## `$flow`, `$speechExamples`, `$speech` in capability
+# `$flow`, `$speechExamples`, `$speech` properties in custom capabilities
 The special parameters listed above are used by Athom in their default capability definitions (as you can see [here](https://apps-sdk-v3.developer.homey.app/tutorial-device-capabilities.html) and [here](https://github.com/athombv/node-homey-lib/tree/master/assets/capability/capabilities)). They are not parsed by the [HomeyCompose library](https://github.com/athombv/node-homey/blob/master/lib/HomeyCompose.js) and can therefore not be used in your custom capability definitions. (`$flow`is parsed [here](https://github.com/athombv/node-homey-lib/blob/f8a2209aab64b7536d4a7d09b54d3ed6e9f9c9b6/lib/Capability/index.js#L69))
 
 Homeycompose will remove all properties starting with `$` which it doesn't support. This means you _can_ actually use these special parameters when you don't use HomeyCompose!
