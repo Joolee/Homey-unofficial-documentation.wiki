@@ -55,10 +55,12 @@ Note2: The third parameter `true` let's the app block execution until a debugger
 1. Launch de debugger with F5 or through the debugging tab (ctrl+shift+D)
    * Make sure the 'run and debug' dropdown is set to 'Launch app'!
 2. Wait until the dropdown list appears in the little floating bar that appeared
-3. Change the dropdown in the debugging console (bottom) to the 'Attach to Homey' to see all log messages
-Any errors that crash the app, are printed before the debugger is started or are simply missed by the debugger, will be output in the 'Launch app' console window.
+3. Change the dropdown in the debugging console (bottom) to 'Attach to Homey' to see all log messages
+   * Any errors that crash the app, are printed before the debugger is started or are simply missed by the debugger, will be output in the 'Launch app' console window.
 
 ## Caveats
 * Switching to the 'Attach to Homey' window must be done manually and can only be done when the attaching has been finished
-* The IP address is hard-coded (This should be fixable)
+* The IP address is hard-coded
 * The error `(node:17855) [INSPECTOR_ASYNC_STACK_TRACES_NOT_AVAILABLE] Warning: Warning: Async stack traces in debugger are not available on 32bit platforms. The feature is disabled.` is shown. This is simply due to a limitation of Nodejs on the Homey platform.
+
+I made a [bug report](https://github.com/microsoft/vscode-js-debug/issues/1210) for Visual studio hoping to improve this workflow in the future.
