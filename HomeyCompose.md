@@ -4,7 +4,18 @@
 It is recommended not to edit the main app.json file at all when you use HomeyCompose. You can create an app.json file in your `.homeycompose` folder and define all main properties of your app. (Like `id`, `version` and `author` but not flows, drivers and signals.) If you do this correctly, you can replace the main app.json with a file containing just `{}` and HomeyCompose will re-populate the file for you with all properties when you run `homey app build`. 
 
 # Templating
-This subject ís actually covered in the documentation but it might be nice to show a few use cases.
+This subject ís actually covered in the documentation but not extensively and it might be nice to show a few use cases.
+
+You can use templates by defining them in
+* /.homeycompose/drivers/flow/<triggers|conditions|actions>/<flow_id>.json
+  * Used in /drivers/<id>/driver.flow.compose.json
+  * driver.flow.compose.json can contain three arrays named 'triggers', 'conditions' and 'action'. Each of those contain 'card' objects which can contain an `$extends` property.
+* /.homeycompose/drivers/templates/<template_id>.json
+  * Used in /drivers/<id>/driver.compose.json
+* /.homeycompose/drivers/settings/<setting_id>.json
+  * Used in /drivers/<id>/driver.settings.compose.json
+
+Use the templates by referencing them in a property called `$extends` containing either an array with template names (without .json) or a string with a single template name. The `id` property of any template will be added automatically by HomeyCompose based on the filename.
 
 ## Merging templates
 All properties defined in a template will be _merged_ with the properties already defined in a driver. You can use this to build standard drivers by combining multiple templates.
@@ -75,6 +86,17 @@ For a sensor device, my `driver.compose.json` file might simply look like this:
 }
 ```
 
+# Special properties
+All properties (and sub-properties) in a driver's json object can contain special variables which will be replaced by HomeyCompose. These are:
+* `{{driverId}}`
+* `{{driverName}}`
+* `{{driverNameEn}}` | `{{driverNamePl}}` | `{{driverNameNl}}` | `{{driverNameDe}}`
+  * `En|Pl|Nl|De` is the locale with first letter uppercase, second letter lowercase. When the driver name is not defined in that locale, EN will be used.
+* `{{driverPath}}`
+  * Same as `/drivers/{{driverId}}`
+* `{{driverAssetsPath}}`
+  * Same as `/drivers/{{driverId}}/assets`
+* `{{zwaveParameterIndex}}`
 
 # `$flow`, `$speechExamples` and `$speech` properties in custom capabilities
 The special parameters listed above are used by Athom in their default capability definitions (as you can see [here](https://apps-sdk-v3.developer.homey.app/tutorial-device-capabilities.html) and [here](https://github.com/athombv/node-homey-lib/tree/master/assets/capability/capabilities).) They are not parsed by the [HomeyCompose library](https://github.com/athombv/node-homey/blob/master/lib/HomeyCompose.js) and can therefore not be used in your custom capability definitions. (`$flow`is parsed [here](https://github.com/athombv/node-homey-lib/blob/f8a2209aab64b7536d4a7d09b54d3ed6e9f9c9b6/lib/Capability/index.js#L69), the other two are not used any more)
