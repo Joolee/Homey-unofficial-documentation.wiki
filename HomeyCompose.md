@@ -1,7 +1,10 @@
 [HomeyCompose](https://apps.developer.homey.app/advanced/homey-compose) is a powerful tool but saying the documentation is sparse would be an understatement. This page tries to list ways you can utilize HomeyCompose, hidden properties you might use and common pitfalls.
 
 # Templating
-This subject ís actually covered in the documentation but it might be nice to show a few use cases. All properties defined in a template will be _merged_ with the properties already defined in a driver. You can use this to build standard drivers by combining multiple templates.
+This subject ís actually covered in the documentation but it might be nice to show a few use cases.
+
+## Merging templates
+All properties defined in a template will be _merged_ with the properties already defined in a driver. You can use this to build standard drivers by combining multiple templates.
 
 For example I define the folowing templates:
 * .homeycompose/drivers/templates/default-images.json
