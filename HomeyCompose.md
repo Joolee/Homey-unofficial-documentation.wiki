@@ -86,7 +86,7 @@ For a sensor device, my `driver.compose.json` file might simply look like this:
 }
 ```
 
-# Special properties
+# Special properties in Driver
 All properties (and sub-properties) in a driver's json object can contain special variables which will be replaced by HomeyCompose. These are:
 * `{{driverId}}`
 * `{{driverName}}`
