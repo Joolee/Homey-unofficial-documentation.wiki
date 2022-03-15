@@ -1,5 +1,8 @@
 [HomeyCompose](https://apps.developer.homey.app/advanced/homey-compose) is a powerful tool but saying the documentation is sparse would be an understatement. This page tries to list ways you can utilize HomeyCompose, hidden properties you might use and common pitfalls.
 
+# App.json
+It is recommended not to edit the main app.json file at all when you use HomeyCompose. You can create an app.json file in your `.homeycompose` folder and define all main properties of your app. (Like ID, Version, Author.) If you do this correctly, you can replace the main app.json with a file containing just `{}` and HomeyCompose will re-populate the file for you with all properties when you run `homey app build`. 
+
 # Templating
 This subject ís actually covered in the documentation but it might be nice to show a few use cases.
 
