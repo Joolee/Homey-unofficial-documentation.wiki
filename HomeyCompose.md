@@ -15,7 +15,9 @@ You can use templates by defining them in
 * /.homeycompose/drivers/settings/<setting_id>.json
   * Used in /drivers/<id>/driver.settings.compose.json
 
-Use the templates by referencing them in a property called `$extends` containing either an array with template names (without .json) or a string with a single template name. The `id` property of any template will be added automatically by HomeyCompose based on the filename. If you want to define an ID other then the template filename, name the property `$id` and include it in either the template or besides an `$extend` property.
+Use the templates by referencing them in a property called `$extends` containing either an array with template names (without .json) or a string with a single template name.
+
+The `id` property of any template will be added (or overwritten) automatically by HomeyCompose based on the template filename. If you want to define an Id other then the filename, name the property `$id` and include it in either the template or besides an `$extend` property.
 
 ## Merging templates
 All properties defined in a template will be _merged_ with the properties already defined in a driver. You can use this to build standard drivers by combining multiple templates.
