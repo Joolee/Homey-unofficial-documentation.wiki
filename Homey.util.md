@@ -196,7 +196,7 @@ function(o, visited = new Set()) {
 ```
 
 ## uuid
-Note: This method does not generate a [real UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier#Format), just a string that looks like one.
+Note: This method does not generate a [real UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier#Format), just a string that looks like one, which will be enough for most use cases.
 ```javascript
 function() {
   function s4() {
