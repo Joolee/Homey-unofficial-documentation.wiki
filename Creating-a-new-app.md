@@ -1,5 +1,5 @@
 # What App Identifier do I use?
-In the [Athom documentation](https://apps.developer.homey.app/the-basics/getting-started#2.-create-a-homey-app), they gloss over the importance of choosing a good app identifier. Why is it so important?
+In the [Athom documentation](https://apps.developer.homey.app/the-basics/getting-started#2.-create-a-homey-app), they gloss over the importance of choosing a good app identifier. I would argue that it is much more important than they make it seem. Why?
 * Changing the identifier is not possible after releasing the app. It's a choice you'll have to live with
 * If either Athom or the product manufacturer decides to make an official Homey app, their ID might clash with yours
 * If you use the official domain of the manufacturer in your identifier, they might have a problem with that
