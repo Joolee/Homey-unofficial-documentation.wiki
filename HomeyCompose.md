@@ -11,7 +11,7 @@ This subject ís actually covered in the [documentation](https://apps.developer.
 You can use templates by defining them in
 * /.homeycompose/drivers/flow/<triggers|conditions|actions>/<flow_id>.json
   * Used in /drivers/<id>/driver.flow.compose.json
-  * driver.flow.compose.json can contain three arrays named 'triggers', 'conditions' and 'action'. Each of those contain 'card' objects which can contain an `$extends` property. Any other card properties are options, you can define the whole card in a template.
+  * driver.flow.compose.json can contain three arrays named 'triggers', 'conditions' and 'action'. Each of those contain 'card' objects which can contain an `$extends` property. Any other card properties are optional, you can define the whole card in a template and only have the `$extends` property in your driver file.
 * /.homeycompose/drivers/templates/<template_id>.json
   * Used in /drivers/<id>/driver.compose.json
 * /.homeycompose/drivers/settings/<setting_id>.json
