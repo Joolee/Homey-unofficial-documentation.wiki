@@ -30,6 +30,7 @@ console.log(`Button name: ${Homey.app.getI18nString(buttonName)}`);
 Sometimes, the string you need a translation of is already defined in your manifest file. It would be a shame to do the work twice! You can fetch the translation objects from your full manifest in a few ways:
 * In you whole app; `Homey.manifest` or `Homey.app.manifest`
 * In app.js; `this.manifest`
+
 Or fetch only a specific driver's information from the manifest:
 * In driver.js; `this.getManifest()`
 * In device.js; `this.getDriver().getManifest()`
