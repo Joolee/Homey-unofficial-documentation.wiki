@@ -94,7 +94,7 @@ For a sensor device, my `driver.compose.json` file might simply look like this:
 All properties (and sub-properties) in a driver's json object can contain special variables which will be replaced by HomeyCompose. These are:
 * `{{driverId}}`
 * `{{driverName}}`
-* `{{driverNameEn}}` | `{{driverNamePl}}` | `{{driverNameNl}}` | `{{driverNameDe}}`
+* `{{driverNameEn}}` | `{{driverNamePl}}` | `{{driverNameNl}}` | `{{driverNameDe}}` | ...
   * `En|Pl|Nl|De` is the locale with first letter uppercase, second letter lowercase. When the driver name is not defined in that locale, EN will be used.
 * `{{driverPath}}`
   * Same as `/drivers/{{driverId}}`
