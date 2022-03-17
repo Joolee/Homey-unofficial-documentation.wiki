@@ -6,7 +6,7 @@ It is recommended not to edit the main app.json file at all when you use HomeyCo
 Example: https://github.com/Joolee/nl.joolee.homey.espeasy/blob/master/.homeycompose/app.json
 
 # Templating
-This subject ís actually covered in the documentation but not extensively and it might be nice to show a few use cases.
+This subject ís actually covered in the [documentation](https://apps.developer.homey.app/advanced/homey-compose#templating) but not extensively and it might be nice to show a few use cases.
 
 You can use templates by defining them in
 * /.homeycompose/drivers/flow/<triggers|conditions|actions>/<flow_id>.json
