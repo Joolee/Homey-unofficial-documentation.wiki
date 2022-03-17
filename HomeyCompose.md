@@ -3,6 +3,8 @@
 # App.json
 It is recommended not to edit the main app.json file at all when you use HomeyCompose. You can create an app.json file in your `.homeycompose` folder and define all main properties of your app. (Like `id`, `version` and `author` but not flows, drivers and signals.) If you do this correctly, you can replace the main app.json with a file containing just `{}` and HomeyCompose will re-populate the file for you with all properties when you run `homey app build`. 
 
+Example: https://github.com/Joolee/nl.joolee.homey.espeasy/blob/master/.homeycompose/app.json
+
 # Templating
 This subject ís actually covered in the documentation but not extensively and it might be nice to show a few use cases.
 
