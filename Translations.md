@@ -26,7 +26,7 @@ console.log(`Button name: ${Homey.app.getI18nString(buttonName)}`);
 ```
 
 # Getting translatable strings from your manifest (app.json) file
-Sometimes, the string you need a translation of is already defined in your manifest file. It would be a shame to do the work twice! You can fetch the translation objects from your full manifest in a few ways:
+The string you need a translation of might already be defined in your manifest file. It would be a shame to do the work twice! You can fetch the translation objects from your full manifest in a few ways:
 * In you whole app; `Homey.manifest` or `Homey.app.manifest`
 * In app.js; `this.manifest`
 
