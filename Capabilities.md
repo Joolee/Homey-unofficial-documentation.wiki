@@ -5,7 +5,7 @@ The Homey app is terribly slow and users often short-click a device by accident 
 
 For custom capabilities, you can use the `uiQuickAction` property to change this behaviour. Unfortunately, it is not possible to override this property using `capabilitiesOptions` for default capabilities like `OnOff`. It is possible though, to completely override a default capability.
 
-To do this, simply redefine the whole OnOff capability in your app.json or  or and set the `uiQuickAction` property to `false`. I have not tried applying this to a single device though and I don't know whether it is even possible.
+To do this, simply redefine the whole OnOff capability in your app.json or driver.compose.json and set the `uiQuickAction` property to `false`. I have not tried applying this to a single device though and I don't know whether it is even possible.
 
 The default definition is available and always up-to-date on:
 https://github.com/athombv/node-homey-lib/blob/master/assets/capability/capabilities/onoff.json
