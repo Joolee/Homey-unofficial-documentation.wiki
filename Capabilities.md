@@ -14,8 +14,13 @@ https://github.com/athombv/node-homey-lib/blob/master/assets/capability/capabili
 For example; My ESP Easy app has an 'uptime' capability for the 'unit' device. In the sensor view, I want to have a nice formatted string, showing the date/time when the unit booted up. This would be useless in a flow tag though. There I want to have the 'seconds elapsed since boot' value available for use.<br>
 Another use case would be a 'percentage' value which would be available in a tag with a value between 0..100 integer instead of the default 0..1 float.
 
-It is technically not possible to define a different value for the sensor view and for flow tags. Though, a workaround is possible using two custom capabilities. For one of those, you set the [`uiComponent` property to `null`](https://apps.developer.homey.app/the-basics/devices/capabilities#no-ui-component) so it will be hidden from the sensor view. For the other capability, you set the [`preventTag` property to `true`](https://apps.developer.homey.app/the-basics/devices/capabilities#capability-options) to prevent making it a tag.
+It is technically not possible to define a different value for the sensor view and for flow tags. Though, a workaround is possible using two custom capabilities. For one of those, you set the [`uiComponent` property to `null`](https://apps.developer.homey.app/the-basics/devices/capabilities#no-ui-component) so it will be hidden from the sensor view. (This capability should probable be prefixed with `measure_` to auto-generate flow cards) For the other capability, you set the [`preventTag` property to `true`](https://apps.developer.homey.app/the-basics/devices/capabilities#capability-options) to prevent making it a tag.
 
 Note that it might be convenient for the user to also have the formatted value available in a flow (for example, to use in notifications or logs). So you might not want to set the `preventTag` property. I do however advice to set the `insights` value to `false` for one of the capabilities if they're both number values.
 
 It is up to the programmer to keep the values in sync though!
+
+Example:
+* https://github.com/Joolee/nl.joolee.homey.espeasy/blob/master/drivers/unit/driver.compose.json#L41
+* https://github.com/Joolee/nl.joolee.homey.espeasy/blob/master/.homeycompose/capabilities/measure_uptime.json
+* https://github.com/Joolee/nl.joolee.homey.espeasy/blob/master/.homeycompose/capabilities/unit_uptime.json
