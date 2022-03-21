@@ -24,4 +24,5 @@ It is up to the programmer to keep the values in sync though!
 * https://github.com/Joolee/nl.joolee.homey.espeasy/blob/master/drivers/unit/driver.compose.json#L41
 * https://github.com/Joolee/nl.joolee.homey.espeasy/blob/master/.homeycompose/capabilities/measure_uptime.json
 * https://github.com/Joolee/nl.joolee.homey.espeasy/blob/master/.homeycompose/capabilities/unit_uptime.json
-Note: I did not use the `preventTag` property here and I set the `insights` value to `false` for both capabilities.
+
+Note: I did not use the `preventTag` property here and I set the `insights` value to `false` for both capabilities. This suits my use-case, it might not suit yours.
