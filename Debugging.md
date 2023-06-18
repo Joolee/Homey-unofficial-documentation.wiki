@@ -18,7 +18,7 @@ The best configuration I've come up with for now is the following.
 			"request": "launch",
 			"cwd": "${workspaceFolder}",
 			"runtimeExecutable": "homey",
-			"args": ["app", "run"],
+			"args": ["app", "run", "--remote"],
 			"outputCapture": "std",
 			"serverReadyAction": {
 				"pattern": "Debugger listening on",
